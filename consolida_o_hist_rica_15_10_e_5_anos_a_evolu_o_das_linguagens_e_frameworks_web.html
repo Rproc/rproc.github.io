@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consolidação Histórica (15, 10 e 5 Anos): A Evolução das Linguagens e Frameworks Web</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&display=swap" rel="stylesheet">
+<style>
+/*
+ * Utilitarian / Deep Research · Longitudinal 15/10/5-year consolidation brief
+ * Hero arrangement: Wide headline-led opening above signature 15-year TIOBE bump chart
+ * Section order: Hero + 15-year TIOBE trajectory SVG -> 10-year consolidation prose & multi-index table -> 5-year Stack Overflow shift paired bar SVG -> Full-bleed band with 5-year FastAPI vs Node.js line SVG -> Editorial pull quote -> Sources
+ * Fonts: IBM Plex Sans (display & body), Newsreader italic (pull quote), IBM Plex Mono (headers/ticks/data)
+ * Palette: Cool architectural grey (#F3F4F6), charcoal ink (#111827), secondary (#374151), muted (#4B5563), hairline (#D1D5DB), band (#E5E7EB), deep indigo (#4338CA / #312E81), burnt ochre (#B45309 / #78350F)
+ * Image radius: 0px
+ * Emphasis moment: 4,7x FastAPI 5-year growth callout
+ * Signature element: 15-year TIOBE ranking bump chart (2011 -> 2016 -> 2021 -> 2026)
+ * Chart types: Bump/rank trajectory chart, paired 2021 vs 2026 bar chart, multi-year line chart
+ */
+:root {
+  --paper: #F3F4F6;
+  --band: #E5E7EB;
+  --ink: #111827;
+  --ink2: #374151;
+  --mute: #4B5563;
+  --hair: #CBD5E1;
+  --accent: #4338CA;
+  --accent-text: #312E81;
+  --accent-2: #B45309;
+  --accent-2-text: #78350F;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16.5px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.page {
+  width: 100%;
+  padding: 58px clamp(24px, 8vw, 112px) 84px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  row-gap: 24px;
+}
+
+.sec { margin-top: 66px; }
+.measure { max-width: 66ch; }
+
+h1, h2, h3 {
+  font-family: 'IBM Plex Sans', sans-serif;
+  color: var(--ink);
+  margin: 0;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: clamp(2.15rem, 3.6vw, 3.15rem);
+  line-height: 1.09;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  max-width: 26ch;
+}
+
+h2 {
+  font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  margin-bottom: 16px;
+}
+
+h3 {
+  font-size: 1.08rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+p {
+  margin: 0 0 16px;
+  color: var(--ink2);
+}
+
+p:last-child { margin-bottom: 0; }
+
+.deck {
+  font-size: 1.1rem;
+  line-height: 1.56;
+  color: var(--ink2);
+  margin-top: 18px;
+  max-width: 68ch;
+}
+
+a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  color: var(--ink);
+  text-decoration-thickness: 2px;
+}
+
+.rule-top {
+  border-top: 1px solid var(--hair);
+  padding-top: 28px;
+}
+
+.col-full { grid-column: 1 / 13; }
+.split-l { grid-column: 1 / 5; }
+.split-r { grid-column: 5 / 13; }
+.half-l { grid-column: 1 / 7; }
+.half-r { grid-column: 7 / 13; }
+
+.emphasis-num {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: clamp(3rem, 4.6vw, 4.1rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  color: var(--accent-2-text);
+  margin-bottom: 10px;
+}
+
+figure {
+  margin: 28px 0 0;
+  padding: 0;
+}
+
+.fig-title {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.32;
+  color: var(--ink);
+  margin: 0 0 14px;
+}
+
+figcaption {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--mute);
+  margin-top: 10px;
+}
+
+svg.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Open Table */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 22px 0 8px;
+}
+
+table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9rem;
+  line-height: 1.48;
+}
+
+thead th {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--mute);
+  padding: 10px 14px 12px 0;
+  border-bottom: 2px solid var(--ink);
+  vertical-align: bottom;
+}
+
+tbody td {
+  padding: 12px 14px 12px 0;
+  border-bottom: 1px solid var(--hair);
+  color: var(--ink2);
+  vertical-align: top;
+}
+
+tbody td:first-child {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+td.num, th.num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.hi-indigo { color: var(--accent-text); font-weight: 600; }
+.hi-ochre { color: var(--accent-2-text); font-weight: 600; }
+
+/* Full-bleed band (1 max) */
+.full-bleed {
+  background: var(--band);
+  width: 100%;
+  padding: 52px clamp(24px, 8vw, 112px);
+  margin-top: 66px;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+}
+
+/* Pull quote */
+.pull-quote {
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--hair);
+  padding: 30px 0;
+  margin-top: 58px;
+}
+
+.pull-quote blockquote {
+  margin: 0;
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+  font-weight: 500;
+  line-height: 1.32;
+  color: var(--ink);
+  max-width: 40ch;
+}
+
+.pull-quote p {
+  margin-top: 14px;
+  font-size: 0.94rem;
+  color: var(--mute);
+  max-width: 66ch;
+}
+
+ol.sources {
+  margin: 16px 0 0;
+  padding-left: 22px;
+  color: var(--ink2);
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+ol.sources li { margin-bottom: 8px; }
+
+@media (max-width: 860px) {
+  .split-l, .split-r, .half-l, .half-r { grid-column: 1 / 13; }
+}
+</style>
+</head>
+<body>
+
+<main>
+  <div class="page">
+    <!-- HERO -->
+    <header>
+      <h1>Quinze anos de consolidação: Python escalou todos os degraus, TypeScript redefiniu a web e Java manteve o núcleo corporativo</h1>
+      <p class="deck">
+        Cruzar os marcos de 15 anos (2011), 10 anos (2016), 5 anos (2021) e 2026 no Índice TIOBE, Stack Overflow Developer Survey, RedMonk, JetBrains e GitHub revela que o mercado de software quase não descarta linguagens consolidadas — ele redistribui onde novos projetos nascem.
+      </p>
+
+      <!-- SIGNATURE VISUAL: 15-YEAR TIOBE BUMP CHART -->
+      <figure style="margin-top: 34px;">
+        <div class="fig-title">Python subiu em todos os marcos de cinco anos no TIOBE (6º em 2011 para 1º em 2026), enquanto Java cedeu o topo sem sair da elite</div>
+        <svg class="chart" viewBox="0 0 700 410" width="100%" role="img" aria-label="Gráfico de trajetória de posições médias no Índice TIOBE em 2011, 2016, 2021 e 2026">
+          <!-- Columns: 2011 (x=110), 2016 (x=260), 2021 (x=410), 2026 (x=560) -->
+          <!-- Rank Y mapping: Rank 1 -> y=52, Rank 10 -> y=340 (step = 32px per rank) -->
+          <!-- Vertical year guides -->
+          <line x1="110" y1="36" x2="110" y2="356" stroke="#CBD5E1" stroke-width="1"/>
+          <line x1="260" y1="36" x2="260" y2="356" stroke="#CBD5E1" stroke-width="1"/>
+          <line x1="410" y1="36" x2="410" y2="356" stroke="#CBD5E1" stroke-width="1"/>
+          <line x1="560" y1="36" x2="560" y2="356" stroke="#CBD5E1" stroke-width="1"/>
+
+          <!-- Year headers -->
+          <text x="110" y="24" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111827" font-weight="500">2011 (15 anos)</text>
+          <text x="260" y="24" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111827" font-weight="500">2016 (10 anos)</text>
+          <text x="410" y="24" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111827" font-weight="500">2021 (5 anos)</text>
+          <text x="560" y="24" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111827" font-weight="500">2026 (atual)</text>
+
+          <!-- Y-axis rank labels left -->
+          <text x="54" y="57" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563">#1</text>
+          <text x="54" y="89" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563">#2</text>
+          <text x="54" y="121" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563">#3</text>
+          <text x="54" y="153" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563">#4</text>
+          <text x="54" y="185" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563">#5</text>
+          <text x="54" y="217" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563">#6</text>
+          <text x="54" y="249" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563">#7</text>
+          <text x="54" y="345" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563">#10</text>
+
+          <!-- Subtle horizontal rank guides -->
+          <line x1="70" y1="52" x2="575" y2="52" stroke="#E5E7EB" stroke-width="1"/>
+          <line x1="70" y1="148" x2="575" y2="148" stroke="#E5E7EB" stroke-width="1"/>
+          <line x1="70" y1="212" x2="575" y2="212" stroke="#E5E7EB" stroke-width="1"/>
+          <line x1="70" y1="340" x2="575" y2="340" stroke="#E5E7EB" stroke-width="1"/>
+
+          <!-- C: #2(84) -> #2(84) -> #1(52) -> #2(84) -->
+          <polyline fill="none" stroke="#9CA3AF" stroke-width="2.5" points="110,84 260,84 410,52 560,84"/>
+          <circle cx="110" cy="84" r="4.5" fill="#9CA3AF"/>
+          <circle cx="260" cy="84" r="4.5" fill="#9CA3AF"/>
+          <circle cx="410" cy="52" r="4.5" fill="#9CA3AF"/>
+          <circle cx="560" cy="84" r="4.5" fill="#9CA3AF"/>
+          <text x="576" y="89" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#374151" font-weight="500">C (#2)</text>
+
+          <!-- C++: #3(116) -> #3(116) -> #4(148) -> #3(116) -->
+          <polyline fill="none" stroke="#9CA3AF" stroke-width="2" stroke-dasharray="5,4" points="110,116 260,116 410,148 560,116"/>
+          <circle cx="110" cy="116" r="4" fill="#9CA3AF"/>
+          <circle cx="260" cy="116" r="4" fill="#9CA3AF"/>
+          <circle cx="410" cy="148" r="4" fill="#9CA3AF"/>
+          <circle cx="560" cy="116" r="4" fill="#9CA3AF"/>
+          <text x="576" y="121" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#374151" font-weight="500">C++ (#3)</text>
+
+          <!-- C#: #4(148) -> #4(148) -> #5(180) -> #5(180) -->
+          <polyline fill="none" stroke="#6B7280" stroke-width="2.5" points="110,148 260,148 410,180 560,180"/>
+          <circle cx="110" cy="148" r="4.5" fill="#6B7280"/>
+          <circle cx="260" cy="148" r="4.5" fill="#6B7280"/>
+          <circle cx="410" cy="180" r="4.5" fill="#6B7280"/>
+          <circle cx="560" cy="180" r="4.5" fill="#6B7280"/>
+          <text x="576" y="185" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#374151" font-weight="500">C# (#5)</text>
+
+          <!-- Java: #1(52) -> #1(52) -> #3(116) -> #4(148) -->
+          <polyline fill="none" stroke="#B45309" stroke-width="3.5" points="110,52 260,52 410,116 560,148"/>
+          <circle cx="110" cy="52" r="5.5" fill="#B45309"/>
+          <circle cx="260" cy="52" r="5.5" fill="#B45309"/>
+          <circle cx="410" cy="116" r="5.5" fill="#B45309"/>
+          <circle cx="560" cy="148" r="5.5" fill="#B45309"/>
+          <text x="576" y="153" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#78350F" font-weight="700">Java (#4)</text>
+
+          <!-- JavaScript: #10(340) -> #7(244) -> #7(244) -> #6(212) -->
+          <polyline fill="none" stroke="#374151" stroke-width="3" points="110,340 260,244 410,244 560,212"/>
+          <circle cx="110" cy="340" r="5" fill="#374151"/>
+          <circle cx="260" cy="244" r="5" fill="#374151"/>
+          <circle cx="410" cy="244" r="5" fill="#374151"/>
+          <circle cx="560" cy="212" r="5" fill="#374151"/>
+          <text x="576" y="217" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#111827" font-weight="600">JavaScript (#6)</text>
+
+          <!-- Python: #6(212) -> #5(180) -> #2(84) -> #1(52) -->
+          <polyline fill="none" stroke="#4338CA" stroke-width="4" points="110,212 260,180 410,84 560,52"/>
+          <circle cx="110" cy="212" r="6" fill="#4338CA"/>
+          <circle cx="260" cy="180" r="6" fill="#4338CA"/>
+          <circle cx="410" cy="84" r="6" fill="#4338CA"/>
+          <circle cx="560" cy="52" r="6" fill="#4338CA"/>
+          <text x="576" y="57" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#312E81" font-weight="700">Python (#1)</text>
+
+          <!-- Left start labels for key lines -->
+          <text x="100" y="57" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#78350F" font-weight="600">Java</text>
+          <text x="100" y="217" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#312E81" font-weight="600">Python</text>
+          <text x="100" y="345" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#111827" font-weight="600">JS</text>
+
+          <text x="350" y="394" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#4B5563">Posições médias de 12 meses na tabela histórica de longo prazo do TIOBE (menor número = posição mais alta)</text>
+        </svg>
+        <figcaption>Fonte: <a href="https://www.tiobe.com/tiobe-index/" target="_blank" rel="noopener noreferrer">TIOBE Programming Community Index — Very Long Term History (novembro de 2026)</a> e <a href="https://qz.com/most-popular-programming-language-ratings-2026" target="_blank" rel="noopener noreferrer">Quartz (novembro de 2026)</a>. Na leitura mensal de novembro de 2026, Python lidera com 20,86%, seguido por C (11,48%) e Java (8,89%).</figcaption>
+      </figure>
+    </header>
+
+    <!-- SECTION 1: 15 -> 10 -> 5 YEARS CONSOLIDATION TABLE -->
+    <section class="sec rule-top">
+      <div class="grid">
+        <div class="split-l">
+          <h2>Três ondas em 15 anos: do império JVM ao duopólio TypeScript + Python</h2>
+          <p>
+            Cada ciclo de cinco anos reescreveu o centro de gravidade da engenharia web sem apagar as camadas anteriores.
+          </p>
+        </div>
+        <div class="split-r">
+          <p class="measure">
+            Há <strong>15 anos (2011)</strong>, o desenvolvimento de sistemas corporativos girava em torno de <strong>Java</strong> (#1 no TIOBE), <strong>C#</strong> (#4) e <strong>PHP</strong>, enquanto <strong>Python</strong> ocupava o 6º lugar e <strong>JavaScript</strong> ainda era apenas o 10º — visto majoritariamente como linguagem de navegador. Entre 2011 e <strong>2016 (10 anos atrás)</strong>, a popularização do Node.js e das SPAs levou JavaScript a vencer o prêmio TIOBE de 2014 e liderar a <a href="https://survey.stackoverflow.co/2016/" target="_blank" rel="noopener noreferrer">Stack Overflow Survey 2016</a> (55,4% de uso entre 56.033 respondentes), enquanto Go vencia o TIOBE de 2016 como linguagem de infraestrutura cloud.
+          </p>
+          <p class="measure">
+            Nos últimos <strong>5 anos (2021–2026)</strong>, ocorreu a consolidação mais brusca da década: <strong>Python</strong> saltou de 48,24% (2021) para <strong>58,0%</strong> na Stack Overflow 2026 e atingiu <strong>65%</strong> na <a href="https://blog.jetbrains.com/research/2026/11/state-of-developer-ecosystem-2026/" target="_blank" rel="noopener noreferrer">JetBrains 2026</a> (superando JavaScript pela primeira vez em 10 anos de pesquisa). No mesmo intervalo, <strong>TypeScript</strong> subiu de 30,19% (2021) para <strong>43,8%</strong> na SO 2026 — mais que triplicando desde 2017 — e ultrapassou Python e JavaScript em agosto de 2025 para assumir o 1º lugar em contribuidores no <a href="https://github.blog/news-insights/octoverse/octoverse-a-new-developer-joins-github-every-second-as-ai-leads-typescript-to-1/" target="_blank" rel="noopener noreferrer">GitHub Octoverse</a>.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Janela</th>
+              <th>Líderes de mercado e índices</th>
+              <th>Virada arquitetural dominante</th>
+              <th>Posição de Python</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num">2011<br>(15 anos)</td>
+              <td>Java (#1 TIOBE), C (#2), C++ (#3), C# (#4); PHP e Rails fortes na web.</td>
+              <td>Monólitos server-side tradicionais; Java EE/Spring e .NET dominam empresas; cloud ainda incipiente.</td>
+              <td><span class="hi-indigo">6º no TIOBE</span>. Forte em scripts, academia e web emergente (Django/Instagram recém-nascido).</td>
+            </tr>
+            <tr>
+              <td class="num">2016<br>(10 anos)</td>
+              <td>Java ainda #1 TIOBE; JS lidera SO 2016 (55,4%); Go vence TIOBE 2016.</td>
+              <td>Explosão de Node.js, React/Angular, APIs REST separadas do frontend, Docker e microsserviços.</td>
+              <td><span class="hi-indigo">5º no TIOBE</span>. Crescimento acelerado em ciência de dados; ultrapassa PHP em 2017 e C# em 2018 na SO.</td>
+            </tr>
+            <tr>
+              <td class="num">2021<br>(5 anos)</td>
+              <td>SO 2021: JS (64,96%), Python (48,24%), Java (35,35%), TS (30,19%), C# (27,86%).</td>
+              <td>Trabalho remoto global, TypeScript vira padrão em projetos web novos, FastAPI entra no radar (3,9%).</td>
+              <td><span class="hi-indigo">2º no TIOBE e 2º no RedMonk</span>. Vence TIOBE em 2020 e 2021; consolida-se em dados e backends SaaS.</td>
+            </tr>
+            <tr>
+              <td class="num">2026<br>(Atual)</td>
+              <td>SO 2026: JS (62,0%), Python (58,0%), TS (43,8%), Java (27,6%), C# (27,1%); GitHub #1 TS.</td>
+              <td>Sistemas com IA/agentes em produção, tipagem estática como filtro de código gerado por LLMs, Rust em tooling.</td>
+              <td><span class="hi-indigo">1º no TIOBE (20,86%) e 1º na JetBrains (65%)</span>. FastAPI chega a 18,5% e Python lidera projetos de IA (39% SO).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <figcaption>Síntese longitudinal cruzando <a href="https://www.tiobe.com/tiobe-index/" target="_blank" rel="noopener noreferrer">TIOBE</a>, <a href="https://survey.stackoverflow.co/2016/" target="_blank" rel="noopener noreferrer">Stack Overflow 2016</a>, <a href="https://survey.stackoverflow.co/2019/" target="_blank" rel="noopener noreferrer">2019</a>, <a href="https://survey.stackoverflow.co/2021/" target="_blank" rel="noopener noreferrer">2021</a>, <a href="https://survey.stackoverflow.co/2026/technology/data/languages" target="_blank" rel="noopener noreferrer">2026</a>, <a href="https://redmonk.com/sogrady/2026/04/14/language-rankings-1-26/" target="_blank" rel="noopener noreferrer">RedMonk 2026</a> e <a href="https://blog.jetbrains.com/research/2026/11/state-of-developer-ecosystem-2026/" target="_blank" rel="noopener noreferrer">JetBrains 2026</a>.</figcaption>
+    </section>
+
+    <!-- SECTION 2: 5-YEAR PAIRED BAR CHART (2021 vs 2026 SO) -->
+    <section class="sec rule-top">
+      <div class="grid">
+        <div class="col-full">
+          <h2>Nos últimos 5 anos, Python (+9,8 p.p.) e TypeScript (+13,6 p.p.) foram os grandes ganhadores da Stack Overflow</h2>
+          <p class="measure">
+            Comparando diretamente a <a href="https://www.researchgate.net/publication/359378891_Effect_of_UIUX_Designer_on_Front_End" target="_blank" rel="noopener noreferrer">Stack Overflow Survey 2021</a> com a <a href="https://survey.stackoverflow.co/2026/technology/data/languages" target="_blank" rel="noopener noreferrer">edição de 2026</a>, fica claro o que mudou na prática das equipes: JavaScript cedeu espaço marginal para TypeScript (porque times passaram a iniciar projetos diretamente tipados), enquanto Java e PHP recuaram em participação relativa de novos respondentes — ainda que sigam gigantes em sistemas mantidos em produção.
+          </p>
+
+          <figure>
+            <div class="fig-title">TypeScript e Python avançaram forte entre 2021 e 2026, enquanto Java e PHP perderam participação relativa</div>
+            <svg class="chart" viewBox="0 0 700 415" width="100%" role="img" aria-label="Comparação de uso de linguagens na Stack Overflow Survey entre 2021 e 2026">
+              <!-- x=130 to x=620 => 490px for 70% => 7px per % -->
+              <line x1="130" y1="30" x2="130" y2="368" stroke="#CBD5E1" stroke-width="1"/>
+              <line x1="270" y1="30" x2="270" y2="368" stroke="#E5E7EB" stroke-width="1"/>
+              <line x1="410" y1="30" x2="410" y2="368" stroke="#E5E7EB" stroke-width="1"/>
+              <line x1="550" y1="30" x2="550" y2="368" stroke="#E5E7EB" stroke-width="1"/>
+
+              <!-- Legend -->
+              <rect x="405" y="6" width="12" height="12" fill="#9CA3AF"/>
+              <text x="423" y="17" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#374151">SO 2021</text>
+              <rect x="505" y="6" width="12" height="12" fill="#4338CA"/>
+              <text x="523" y="17" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#312E81" font-weight="600">SO 2026</text>
+
+              <!-- 6 languages, 54px pitch starting y=42 -->
+              <!-- 1. JavaScript: 2021 64.96% (455), 2026 62.0% (434) -->
+              <text x="120" y="64" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#111827" font-weight="600">JavaScript</text>
+              <rect x="130" y="42" width="455" height="15" fill="#9CA3AF"/>
+              <text x="593" y="54" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#4B5563">65,0%</text>
+              <rect x="130" y="60" width="434" height="15" fill="#4338CA"/>
+              <text x="572" y="72" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#312E81" font-weight="500">62,0%</text>
+
+              <!-- 2. Python: 2021 48.24% (338), 2026 58.0% (406) -->
+              <text x="120" y="118" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#312E81" font-weight="700">Python</text>
+              <rect x="130" y="96" width="338" height="15" fill="#9CA3AF"/>
+              <text x="476" y="108" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#4B5563">48,2%</text>
+              <rect x="130" y="114" width="406" height="15" fill="#4338CA"/>
+              <text x="544" y="126" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#312E81" font-weight="600">58,0% (+9,8)</text>
+
+              <!-- 3. TypeScript: 2021 30.19% (211), 2026 43.8% (307) -->
+              <text x="120" y="172" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#312E81" font-weight="700">TypeScript</text>
+              <rect x="130" y="150" width="211" height="15" fill="#9CA3AF"/>
+              <text x="349" y="162" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#4B5563">30,2%</text>
+              <rect x="130" y="168" width="307" height="15" fill="#4338CA"/>
+              <text x="445" y="180" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#312E81" font-weight="600">43,8% (+13,6)</text>
+
+              <!-- 4. Java: 2021 35.35% (247), 2026 27.6% (193) -->
+              <text x="120" y="226" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#111827" font-weight="600">Java</text>
+              <rect x="130" y="204" width="247" height="15" fill="#9CA3AF"/>
+              <text x="385" y="216" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#4B5563">35,4%</text>
+              <rect x="130" y="222" width="193" height="15" fill="#B45309"/>
+              <text x="331" y="234" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#78350F" font-weight="500">27,6% (-7,8)</text>
+
+              <!-- 5. C#: 2021 27.86% (195), 2026 27.1% (190) -->
+              <text x="120" y="280" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#111827" font-weight="600">C#</text>
+              <rect x="130" y="258" width="195" height="15" fill="#9CA3AF"/>
+              <text x="333" y="270" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#4B5563">27,9%</text>
+              <rect x="130" y="276" width="190" height="15" fill="#4338CA"/>
+              <text x="328" y="288" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#312E81" font-weight="500">27,1% (-0,8)</text>
+
+              <!-- 6. PHP: 2021 21.98% (154), 2026 17.7% (124) -->
+              <text x="120" y="334" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#111827" font-weight="600">PHP</text>
+              <rect x="130" y="312" width="154" height="15" fill="#9CA3AF"/>
+              <text x="292" y="324" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#4B5563">22,0%</text>
+              <rect x="130" y="330" width="124" height="15" fill="#B45309"/>
+              <text x="262" y="342" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#78350F" font-weight="500">17,7% (-4,3)</text>
+
+              <!-- X-axis ticks -->
+              <text x="130" y="388" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563">0%</text>
+              <text x="270" y="388" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563">20%</text>
+              <text x="410" y="388" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563">40%</text>
+              <text x="550" y="388" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563">60%</text>
+              <text x="375" y="408" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#4B5563">Percentual de respondentes da Stack Overflow Developer Survey (2021 vs. 2026)</text>
+            </svg>
+            <figcaption>Valores arredondados a 1 casa decimal a partir dos registros oficiais da Stack Overflow 2021 (<a href="https://coodesh.com/blog/carreiras/quantas-linguagens-de-programacao-existem-e-quais-sao-mais-populares/" target="_blank" rel="noopener noreferrer">Coodesh / SO 2021</a>) e <a href="https://survey.stackoverflow.co/2026/technology/data/languages" target="_blank" rel="noopener noreferrer">Stack Overflow Developer Survey 2026</a> (n = 14.099).</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- FULL-BLEED BAND: 5-YEAR FRAMEWORK CURVE (FASTAPI vs NODE.JS) -->
+  <section class="full-bleed">
+    <div class="grid">
+      <div class="split-l">
+        <div class="emphasis-num">4,7×</div>
+        <h2>FastAPI quase quintuplicou em cinco anos enquanto Node.js manteve o teto do backend</h2>
+        <p>
+          Na série histórica oficial de frameworks web da <a href="https://survey.stackoverflow.co/2026/technology/data/web-framework-timeseries" target="_blank" rel="noopener noreferrer">Stack Overflow 2026</a>, o FastAPI saiu de <strong>3,9% em 2021</strong> para <strong>18,5% em 2026</strong> — a maior aceleração entre frameworks de API Python. No mesmo período, o <strong>Node.js</strong> oscilou perto do topo (51,4% em 2020; 46,4% em 2026), mostrando consolidação absoluta no ecossistema JavaScript/TypeScript.
+        </p>
+      </div>
+      <div class="split-r">
+        <figure style="margin-top: 0;">
+          <div class="fig-title">Curva anual da Stack Overflow mostra FastAPI em ascensão contínua desde 2021</div>
+          <svg class="chart" viewBox="0 0 660 360" width="100%" role="img" aria-label="Gráfico de linhas mostrando a evolução anual de Node.js e FastAPI na Stack Overflow entre 2020 e 2026">
+            <!-- X: 2020..2026 -> 7 points from x=68 to x=584 (step=86) -->
+            <!-- Y: 0% -> y=300, 60% -> y=36 (264px => 4.4px per %) -->
+            <line x1="68" y1="300" x2="594" y2="300" stroke="#9CA3AF" stroke-width="1"/>
+            <line x1="68" y1="212" x2="594" y2="212" stroke="#D1D5DB" stroke-width="1"/>
+            <line x1="68" y1="124" x2="594" y2="124" stroke="#D1D5DB" stroke-width="1"/>
+            <line x1="68" y1="36" x2="594" y2="36" stroke="#D1D5DB" stroke-width="1"/>
+
+            <!-- Y ticks -->
+            <text x="58" y="305" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563">0%</text>
+            <text x="58" y="217" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563">20%</text>
+            <text x="58" y="129" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563">40%</text>
+            <text x="58" y="41" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563">60%</text>
+
+            <!-- Node.js: 2020 51.4(73.8), 2021 33.9(150.8), 2022 47.1(92.8), 2023 42.7(112.1), 2024 40.8(120.5), 2025 48.7(85.7), 2026 46.4(95.8) -->
+            <polyline fill="none" stroke="#374151" stroke-width="3" points="68,74 154,151 240,93 326,112 412,120 498,86 584,96"/>
+            <circle cx="68" cy="74" r="4.5" fill="#374151"/>
+            <circle cx="154" cy="151" r="4.5" fill="#374151"/>
+            <circle cx="240" cy="93" r="4.5" fill="#374151"/>
+            <circle cx="326" cy="112" r="4.5" fill="#374151"/>
+            <circle cx="412" cy="120" r="4.5" fill="#374151"/>
+            <circle cx="498" cy="86" r="4.5" fill="#374151"/>
+            <circle cx="584" cy="96" r="5" fill="#374151"/>
+            <text x="594" y="92" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#111827" font-weight="600">Node.js</text>
+            <text x="594" y="110" font-family="IBM Plex Mono, monospace" font-size="13" fill="#374151">46,4%</text>
+
+            <!-- FastAPI: 2021 3.9(282.8), 2022 6.0(273.6), 2023 7.4(267.4), 2024 9.9(256.4), 2025 14.8(234.9), 2026 18.5(218.6) -->
+            <polyline fill="none" stroke="#B45309" stroke-width="4" points="154,283 240,274 326,267 412,256 498,235 584,219"/>
+            <circle cx="154" cy="283" r="5" fill="#B45309"/>
+            <circle cx="240" cy="274" r="5" fill="#B45309"/>
+            <circle cx="326" cy="267" r="5" fill="#B45309"/>
+            <circle cx="412" cy="256" r="5" fill="#B45309"/>
+            <circle cx="498" cy="235" r="5" fill="#B45309"/>
+            <circle cx="584" cy="219" r="6" fill="#B45309"/>
+            <text x="154" y="270" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#78350F">3,9%</text>
+            <text x="594" y="216" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#78350F" font-weight="700">FastAPI</text>
+            <text x="594" y="234" font-family="IBM Plex Mono, monospace" font-size="13" fill="#78350F" font-weight="600">18,5%</text>
+
+            <!-- X ticks -->
+            <text x="68" y="324" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563">2020</text>
+            <text x="154" y="324" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563">2021</text>
+            <text x="240" y="324" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563">2022</text>
+            <text x="326" y="324" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563">2023</text>
+            <text x="412" y="324" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563">2024</text>
+            <text x="498" y="324" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563">2025</text>
+            <text x="584" y="324" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563">2026</text>
+            <text x="326" y="348" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#4B5563">Percentual de uso extensivo reportado ano a ano na Stack Overflow Survey</text>
+          </svg>
+          <figcaption>Fonte: <a href="https://survey.stackoverflow.co/2026/technology/data/web-framework-timeseries" target="_blank" rel="noopener noreferrer">Stack Overflow Developer Survey 2026 — Web framework timeseries</a>. FastAPI passou a constar na série a partir de 2021.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING SYNTHESIS + SOURCES -->
+  <div class="page" style="padding-top: 24px;">
+    <div class="pull-quote">
+      <blockquote>
+        A lição de 15 anos de histórico é simples: o mercado premia linguagens que absorvem a próxima onda sem quebrar o legado — hoje, esse papel pertence a TypeScript na web e a Python na interseção de APIs com IA.
+      </blockquote>
+      <p>
+        Enquanto o <a href="https://redmonk.com/sogrady/2026/04/14/language-rankings-1-26/" target="_blank" rel="noopener noreferrer">RedMonk (janeiro de 2026)</a> confirma a estabilidade estrutural do Top 6 (JavaScript, Python, Java, PHP, C# e TypeScript — praticamente inalterado desde 2021), a entrada de <strong>Rust</strong> no Top 10 do TIOBE em 2026 e o salto do <strong>FastAPI</strong> mostram onde estão os ganhos marginais de carreira nos próximos anos.
+      </p>
+    </div>
+
+    <section class="sec rule-top">
+      <h2>Fontes</h2>
+      <ol class="sources">
+        <li>TIOBE Software. <a href="https://www.tiobe.com/tiobe-index/" target="_blank" rel="noopener noreferrer">TIOBE Programming Community Index — November 2026 &amp; Very Long Term History (1986–2026)</a>.</li>
+        <li>Quartz. <a href="https://qz.com/most-popular-programming-language-ratings-2026" target="_blank" rel="noopener noreferrer">Python, C, Rust, and more: 10 languages in TIOBE's October 2026 index</a> (novembro de 2026).</li>
+        <li>Stack Overflow. <a href="https://survey.stackoverflow.co/2016/" target="_blank" rel="noopener noreferrer">Stack Overflow Developer Survey 2016 Results</a> (56.033 respondentes).</li>
+        <li>Stack Overflow. <a href="https://survey.stackoverflow.co/2019/" target="_blank" rel="noopener noreferrer">Stack Overflow Developer Survey 2019</a> e <a href="https://survey.stackoverflow.co/2021/" target="_blank" rel="noopener noreferrer">2021</a> (dados 2021 também consolidados em <a href="https://coodesh.com/blog/carreiras/quantas-linguagens-de-programacao-existem-e-quais-sao-mais-populares/" target="_blank" rel="noopener noreferrer">Coodesh</a>).</li>
+        <li>Stack Overflow. <a href="https://survey.stackoverflow.co/2026/technology/data/languages" target="_blank" rel="noopener noreferrer">Stack Overflow Developer Survey 2026 — Languages</a> e <a href="https://survey.stackoverflow.co/2026/technology/data/web-framework-timeseries" target="_blank" rel="noopener noreferrer">Web framework timeseries</a>.</li>
+        <li>RedMonk. <a href="https://redmonk.com/sogrady/2026/04/14/language-rankings-1-26/" target="_blank" rel="noopener noreferrer">The RedMonk Programming Language Rankings: January 2026</a> (abril de 2026).</li>
+        <li>JetBrains Research. <a href="https://blog.jetbrains.com/research/2026/11/state-of-developer-ecosystem-2026/" target="_blank" rel="noopener noreferrer">State of Developer Ecosystem 2026: Key Findings</a> (novembro de 2026).</li>
+        <li>GitHub. <a href="https://github.blog/news-insights/octoverse/octoverse-a-new-developer-joins-github-every-second-as-ai-leads-typescript-to-1/" target="_blank" rel="noopener noreferrer">Octoverse: A new developer joins GitHub every second as AI leads TypeScript to #1</a> (atualizado em fevereiro de 2026).</li>
+      </ol>
+    </section>
+  </div>
+</main>
+
+</body>
+</html>

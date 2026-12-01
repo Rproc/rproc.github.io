@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python (FastAPI + Django) vs. Java (Spring Boot) no Desenvolvimento Web e de APIs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/*
+ * Utilitarian / Deep Research · Head-to-head backend architecture comparison
+ * Hero arrangement: Wide answer-first verdict headline + 3-column open metric strip (FastAPI | Django | Spring Boot)
+ * Section order: Verdict hero & 3-way strip -> Component-by-component equivalence table -> Concurrency & runtime architecture SVG diagram + prose -> Full-bleed dark band with adoption/AI/salary SVG chart -> Decision matrix table -> Closing verdict -> Sources
+ * Fonts: Plus Jakarta Sans (body & headline), Space Grotesk (callouts/verdicts), JetBrains Mono (table headers/ticks/values)
+ * Palette: Crisp gallery white (#FFFFFF), deep slate ink (#0F172A), secondary (#334155), muted (#475569), hairline (#CBD5E1), band (#F4F6F8), emerald Python (#059669 / text #065F46), burnt orange Java (#EA580C / text #9A3412)
+ * Image radius: 0px
+ * Emphasis moment: 3-column head-to-head adoption strip in hero
+ * Signature element: Side-by-side concurrency & runtime schematic SVG (Python ASGI/WSGI vs JVM Virtual Threads)
+ * Chart types: Clean geometric architecture schematic SVG, grouped comparative bar chart SVG
+ */
+:root {
+  --paper: #FFFFFF;
+  --band: #F4F6F8;
+  --ink: #0F172A;
+  --ink2: #334155;
+  --mute: #475569;
+  --hair: #CBD5E1;
+  --accent: #059669;
+  --accent-text: #065F46;
+  --accent-2: #EA580C;
+  --accent-2-text: #9A3412;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16.5px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.page {
+  width: 100%;
+  padding: 58px clamp(24px, 8vw, 112px) 84px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  row-gap: 24px;
+}
+
+.sec { margin-top: 66px; }
+.measure { max-width: 66ch; }
+
+h1, h2, h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--ink);
+  margin: 0;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: clamp(2.15rem, 3.6vw, 3.2rem);
+  line-height: 1.09;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+  max-width: 24ch;
+}
+
+h2 {
+  font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  margin-bottom: 16px;
+}
+
+h3 {
+  font-size: 1.08rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+p {
+  margin: 0 0 16px;
+  color: var(--ink2);
+}
+
+p:last-child { margin-bottom: 0; }
+
+.deck {
+  font-size: 1.1rem;
+  line-height: 1.56;
+  color: var(--ink2);
+  margin-top: 18px;
+  max-width: 68ch;
+}
+
+a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.86em;
+  color: var(--ink);
+}
+
+a:hover {
+  color: var(--ink);
+  text-decoration-thickness: 2px;
+}
+
+.rule-top {
+  border-top: 1px solid var(--hair);
+  padding-top: 28px;
+}
+
+.col-full { grid-column: 1 / 13; }
+.half-l { grid-column: 1 / 7; }
+.half-r { grid-column: 7 / 13; }
+
+/* 3-column head-to-head strip */
+.strip-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+  padding: 24px 0;
+  margin-top: 32px;
+}
+
+.strip-val {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(2.1rem, 3.2vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.05;
+  margin-bottom: 6px;
+}
+
+.strip-val.py { color: var(--accent-text); }
+.strip-val.jv { color: var(--accent-2-text); }
+
+.strip-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.strip-txt {
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--mute);
+  margin: 0;
+}
+
+/* Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 22px 0 8px;
+}
+
+table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.88rem;
+  line-height: 1.48;
+}
+
+thead th {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--mute);
+  padding: 10px 14px 12px 0;
+  border-bottom: 2px solid var(--ink);
+  vertical-align: bottom;
+}
+
+tbody td {
+  padding: 12px 14px 12px 0;
+  border-bottom: 1px solid var(--hair);
+  color: var(--ink2);
+  vertical-align: top;
+}
+
+tbody td:first-child {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.t-py { color: var(--accent-text); font-weight: 600; }
+.t-jv { color: var(--accent-2-text); font-weight: 600; }
+
+figure {
+  margin: 28px 0 0;
+  padding: 0;
+}
+
+.fig-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.32;
+  color: var(--ink);
+  margin: 0 0 14px;
+}
+
+figcaption {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--mute);
+  margin-top: 10px;
+}
+
+svg.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Full-bleed band (1 max) */
+.full-bleed {
+  background: var(--band);
+  width: 100%;
+  padding: 52px clamp(24px, 8vw, 112px);
+  margin-top: 66px;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+}
+
+/* Pull quote */
+.pull-quote {
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--hair);
+  padding: 30px 0;
+  margin-top: 58px;
+}
+
+.pull-quote blockquote {
+  margin: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  max-width: 44ch;
+}
+
+.pull-quote p {
+  margin-top: 14px;
+  font-size: 0.94rem;
+  color: var(--mute);
+  max-width: 66ch;
+}
+
+ol.sources {
+  margin: 16px 0 0;
+  padding-left: 22px;
+  color: var(--ink2);
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+ol.sources li { margin-bottom: 8px; }
+
+@media (max-width: 860px) {
+  .half-l, .half-r { grid-column: 1 / 13; }
+  .strip-3 { grid-template-columns: 1fr; gap: 18px; }
+}
+</style>
+</head>
+<body>
+
+<main>
+  <div class="page">
+    <!-- HERO -->
+    <header>
+      <h1>FastAPI e Django vs. Spring Boot: velocidade de entrega e IA contra paralelismo real e governança corporativa</h1>
+      <p class="deck">
+        Enquanto o ecossistema Java concentra quase todo o desenvolvimento web moderno no guarda-chuva unificado do <strong>Spring Boot</strong>, o mundo Python divide o trabalho em duas ferramentas complementares: <strong>Django</strong> (monólitos completos com baterias inclusas) e <strong>FastAPI</strong> (APIs assíncronas leves e gateways de IA).
+      </p>
+
+      <div class="strip-3">
+        <div>
+          <div class="strip-val py">18,5%</div>
+          <div class="strip-name">FastAPI (Python)</div>
+          <p class="strip-txt">Líder em APIs Python na <a href="https://survey.stackoverflow.co/2026/technology/data/web-framework" target="_blank" rel="noopener noreferrer">SO 2026</a>. Foco em ASGI, tipagem Pydantic, OpenAPI automático e integração nativa com IA/ML.</p>
+        </div>
+        <div>
+          <div class="strip-val py">11,3%</div>
+          <div class="strip-name">Django (Python)</div>
+          <p class="strip-txt">Framework full-stack maduro (53% usado em API-only na <a href="https://blog.jetbrains.com/pycharm/2026/08/the-state-of-django-2026-boring-is-so-back/" target="_blank" rel="noopener noreferrer">State of Django 2026</a>). ORM, migrações, auth e painel Admin prontos.</p>
+        </div>
+        <div>
+          <div class="strip-val jv">12,8%</div>
+          <div class="strip-name">Spring Boot (Java)</div>
+          <p class="strip-txt">Padrão corporativo da JVM na <a href="https://survey.stackoverflow.co/2026/technology/data/web-framework" target="_blank" rel="noopener noreferrer">SO 2026</a>. Injeção de dependência, tipagem estática rigorosa, Virtual Threads e ecossistema enterprise.</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: COMPONENT-BY-COMPONENT EQUIVALENCE TABLE -->
+    <section class="sec rule-top">
+      <div class="grid">
+        <div class="col-full">
+          <h2>Peça por peça: como cada camada do Spring Boot se traduz em FastAPI e Django</h2>
+          <p class="measure">
+            A maior diferença prática não está na sintaxe, mas no grau de integração. O <strong>Spring Boot</strong> oferece um catálogo modular oficial (Spring Data, Spring Security, Actuator) sob o mesmo teto; o <strong>Django</strong> entrega quase tudo embutido no núcleo; já o <strong>FastAPI</strong> mantém o núcleo enxuto e deixa ORM, migrações e autenticação à escolha da equipe.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 17%;">Camada</th>
+                  <th style="width: 27%;">Python · FastAPI</th>
+                  <th style="width: 28%;">Python · Django (+ DRF / Ninja)</th>
+                  <th style="width: 28%;">Java · Spring Boot</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Runtime e servidor</td>
+                  <td><span class="t-py">ASGI</span> (Uvicorn / uvloop) baseado em Starlette; foco em I/O assíncrono não bloqueante.</td>
+                  <td><span class="t-py">WSGI ou ASGI</span> (Gunicorn / Uvicorn); 33% já usam recursos async em 2026 (+40% planejam).</td>
+                  <td><span class="t-jv">JVM</span> (Tomcat, Jetty ou Netty) com HotSpot JIT ou GraalVM Native Image; Virtual Threads (JDK 21+).</td>
+                </tr>
+                <tr>
+                  <td>Validação e JSON</td>
+                  <td>Pydantic v2 nativo (núcleo em Rust): valida payloads e gera contratos a partir de <em>type hints</em>.</td>
+                  <td>Django Forms, DRF Serializers ou Pydantic (via Django Ninja).</td>
+                  <td>Jakarta Bean Validation (<code>@Valid</code>) + Jackson para serialização fortemente tipada.</td>
+                </tr>
+                <tr>
+                  <td>ORM e dados</td>
+                  <td>Não embutido; padrão de mercado é SQLAlchemy 2.0 (async), SQLModel ou Tortoise.</td>
+                  <td>Django ORM embutido, maduro e muito produtivo (76–79% em PostgreSQL).</td>
+                  <td>Spring Data JPA + Hibernate (ou jOOQ/MyBatis para SQL de alto controle).</td>
+                </tr>
+                <tr>
+                  <td>Migrações de banco</td>
+                  <td>Externo (Alembic integrado ao SQLAlchemy).</td>
+                  <td>Nativo (<code>makemigrations</code> / <code>migrate</code>) diretamente a partir dos modelos.</td>
+                  <td>Externo padronizado via Flyway ou Liquibase integrado ao starter do Spring Boot.</td>
+                </tr>
+                <tr>
+                  <td>Autenticação e segurança</td>
+                  <td>Utilitários OAuth2/JWT leves; controle de papéis e RBAC montados pela equipe.</td>
+                  <td>Sistema completo embutido: usuários, sessões, permissões, CSRF e proteção contra XSS/SQLi.</td>
+                  <td>Spring Security: padrão enterprise para OAuth2, OIDC, SAML, RBAC granular e auditoria.</td>
+                </tr>
+                <tr>
+                  <td>Documentação OpenAPI</td>
+                  <td>Automática e nativa (Swagger UI e ReDoc prontos sem configuração extra).</td>
+                  <td>Via extensão (<code>drf-spectacular</code>) ou nativa usando Django Ninja.</td>
+                  <td>Via dependência oficial da comunidade (<code>springdoc-openapi</code>).</td>
+                </tr>
+                <tr>
+                  <td>Painel Admin e backoffice</td>
+                  <td>Não embutido (usa bibliotecas de terceiros como SQLAdmin ou frontend próprio).</td>
+                  <td>Django Admin embutido — grande diferencial para CRUDs internos e operação rápida.</td>
+                  <td>Não embutido; exige frontend separado ou ferramentas administrativas dedicadas.</td>
+                </tr>
+                <tr>
+                  <td>Observabilidade e filas</td>
+                  <td>OpenTelemetry, Prometheus e workers externos (Celery, ARQ, Dramatiq).</td>
+                  <td>Sentry, Prometheus e Celery (padrão consolidado para jobs em segundo plano).</td>
+                  <td>Spring Boot Actuator + Micrometer nativos; integração direta com Kafka, RabbitMQ e <code>@Scheduled</code>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <figcaption>Mapeamento técnico baseado em <a href="https://hyperlogics.web.app/techstack/backend-systems-development" target="_blank" rel="noopener noreferrer">HyperLogics Backend Systems Architecture (2026)</a>, <a href="https://encore.dev/articles/fastapi-vs-django" target="_blank" rel="noopener noreferrer">Encore.dev (novembro de 2026)</a> e <a href="https://blog.jetbrains.com/pycharm/2026/08/the-state-of-django-2026-boring-is-so-back/" target="_blank" rel="noopener noreferrer">State of Django 2026</a>.</figcaption>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: CONCURRENCY & RUNTIME ARCHITECTURE -->
+    <section class="sec rule-top">
+      <div class="grid">
+        <div class="col-full">
+          <h2>Concorrência e execução: o ponto onde JVM e Python mais se separam</h2>
+          <figure style="margin-top: 16px; margin-bottom: 26px;">
+            <div class="fig-title">Python escala I/O com event loop e múltiplos processos; Java usa threads virtuais sobre múltiplos núcleos reais</div>
+            <svg class="chart" viewBox="0 0 700 250" width="100%" role="img" aria-label="Esquema comparando o modelo de concorrência do Python ASGI e WSGI com o modelo de Virtual Threads da JVM no Spring Boot">
+              <!-- Left block: Python -->
+              <rect x="16" y="18" width="318" height="200" fill="none" stroke="#059669" stroke-width="1.5"/>
+              <text x="34" y="46" font-family="Space Grotesk, sans-serif" font-size="16" fill="#065F46" font-weight="700">Python · FastAPI / Django</text>
+              <text x="34" y="68" font-family="JetBrains Mono, monospace" font-size="12.5" fill="#475569">Multi-processo (workers) + Event Loop ASGI</text>
+
+              <rect x="34" y="88" width="132" height="46" fill="#0F172A" stroke="#CBD5E1" stroke-width="1"/>
+              <text x="100" y="109" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" fill="#0F172A" font-weight="600">Worker 1 (Uvicorn)</text>
+              <text x="100" y="126" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#065F46">async I/O (db, HTTP)</text>
+
+              <rect x="184" y="88" width="132" height="46" fill="#0F172A" stroke="#CBD5E1" stroke-width="1"/>
+              <text x="250" y="109" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" fill="#0F172A" font-weight="600">Worker N (Process)</text>
+              <text x="250" y="126" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#065F46">escala núcleos CPU</text>
+
+              <text x="34" y="164" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" fill="#334155">• Startup em milissegundos e menor RAM base</text>
+              <text x="34" y="186" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" fill="#334155">• Ótimo para I/O (APIs, LLMs); CPU pesada vai</text>
+              <text x="44" y="204" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" fill="#334155">para extensões C/Rust ou workers separados</text>
+
+              <!-- Right block: Java Spring Boot -->
+              <rect x="366" y="18" width="318" height="200" fill="none" stroke="#EA580C" stroke-width="1.5"/>
+              <text x="384" y="46" font-family="Space Grotesk, sans-serif" font-size="16" fill="#9A3412" font-weight="700">Java · Spring Boot</text>
+              <text x="384" y="68" font-family="JetBrains Mono, monospace" font-size="12.5" fill="#475569">Processo único JVM + Virtual Threads (JDK 21+)</text>
+
+              <rect x="384" y="88" width="282" height="46" fill="#0F172A" stroke="#CBD5E1" stroke-width="1"/>
+              <text x="525" y="109" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" fill="#0F172A" font-weight="600">JVM HotSpot JIT · Pool de Virtual Threads</text>
+              <text x="525" y="126" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#9A3412">paralelismo real multi-core + compilação JIT</text>
+
+              <text x="384" y="164" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" fill="#334155">• Maior consumo inicial de RAM e warm-up JVM</text>
+              <text x="384" y="186" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" fill="#334155">• Throughput sustentado superior sob carga alta</text>
+              <text x="394" y="204" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" fill="#334155">e segurança de tipos verificada na compilação</text>
+            </svg>
+            <figcaption>Arquitetura de execução comparada com base em <a href="https://stackoverflow.com/questions/73026698/javas-spring-boot-vs-pythons-fastapi-threads" target="_blank" rel="noopener noreferrer">Project Loom / JDK 21+</a> e <a href="https://hyperlogics.web.app/techstack/backend-systems-development" target="_blank" rel="noopener noreferrer">HyperLogics Engine Breakdown (2026)</a>.</figcaption>
+          </figure>
+        </div>
+
+        <div class="half-l">
+          <h3>Por que Python vence em agilidade e IA</h3>
+          <p>
+            No dia a dia de produto, a maior parte das APIs passa 80% a 90% do tempo aguardando respostas de banco de dados, filas ou APIs externas (inclusive modelos de linguagem). Nesse cenário <em>I/O-bound</em>, o <strong>FastAPI</strong> com <code>async/await</code> e Pydantic v2 entrega latência muito baixa com código conciso, enquanto o <strong>Django</strong> permite colocar um SaaS completo com banco relacional, autenticação e painel administrativo no ar em uma fração do tempo.
+          </p>
+        </div>
+        <div class="half-r">
+          <h3>Por que Spring Boot vence em escala corporativa</h3>
+          <p>
+            Quando o sistema cresce para dezenas de squads, regras regulatórias rígidas (bancos, seguradoras, saúde) e alta carga contínua de CPU e concorrência, o <strong>Spring Boot</strong> sobre a JVM moderna (Java 21/25 com Virtual Threads) brilha. Erros de contrato quebram na compilação antes de chegar à produção, o compilador JIT otimiza rotas quentes em tempo real e a governança do ecossistema Spring reduz variações arquiteturais entre equipes.
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- FULL-BLEED BAND: MARKET & AI COMPARISON -->
+  <section class="full-bleed">
+    <div class="grid">
+      <div class="col-full">
+        <h2>Adoção em IA e salários no Brasil: o equilíbrio entre os dois mundos em 2026</h2>
+        <p class="measure">
+          Os dados de 2026 mostram um empate técnico em remuneração no Brasil — com leve vantagem de <strong>Java (R$ 11.456)</strong> sobre <strong>Python (R$ 10.644)</strong> na média geral da <a href="https://www.geekhunter.com/pt/blog/salario-programador-2026-guia-por-nivel-e-linguagem/" target="_blank" rel="noopener noreferrer">Pesquisa Código Fonte TV 2026</a>, impulsionada pela concentração de vagas seniores em bancos e consultorias —, mas uma diferença estrutural na nova onda de IA: <strong>Python lidera o uso com IA em 39%</strong> contra <strong>14,6% de Java</strong> na <a href="https://survey.stackoverflow.co/2026" target="_blank" rel="noopener noreferrer">Stack Overflow 2026</a>.
+        </p>
+
+        <figure>
+          <div class="fig-title">Python lidera em uso com IA e APIs leves (FastAPI), enquanto Java mantém base sólida em backends corporativos</div>
+          <svg class="chart" viewBox="0 0 700 320" width="100%" role="img" aria-label="Gráfico comparando Python e Java em uso geral, uso com IA e frameworks web na Stack Overflow 2026">
+            <!-- x=210 to x=620 => 410px for 65% => 6.3px per % -->
+            <line x1="210" y1="26" x2="210" y2="276" stroke="#94A3B8" stroke-width="1"/>
+            <line x1="336" y1="26" x2="336" y2="276" stroke="#CBD5E1" stroke-width="1"/>
+            <line x1="462" y1="26" x2="462" y2="276" stroke="#CBD5E1" stroke-width="1"/>
+            <line x1="588" y1="26" x2="588" y2="276" stroke="#CBD5E1" stroke-width="1"/>
+
+            <!-- Legend -->
+            <rect x="370" y="4" width="12" height="12" fill="#059669"/>
+            <text x="388" y="15" font-family="Plus Jakarta Sans, sans-serif" font-size="13" fill="#065F46" font-weight="600">Python (FastAPI / Django)</text>
+            <rect x="556" y="4" width="12" height="12" fill="#EA580C"/>
+            <text x="574" y="15" font-family="Plus Jakarta Sans, sans-serif" font-size="13" fill="#9A3412" font-weight="600">Java (Spring Boot)</text>
+
+            <!-- Group 1: Uso geral da linguagem (SO 2026): Python 58.0% (365), Java 27.6% (174) -->
+            <text x="198" y="66" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="14" fill="#0F172A" font-weight="600">Uso geral da linguagem</text>
+            <rect x="210" y="42" width="365" height="18" fill="#059669"/>
+            <text x="584" y="56" font-family="JetBrains Mono, monospace" font-size="13" fill="#065F46" font-weight="500">58,0%</text>
+            <rect x="210" y="64" width="174" height="18" fill="#EA580C"/>
+            <text x="393" y="78" font-family="JetBrains Mono, monospace" font-size="13" fill="#9A3412" font-weight="500">27,6%</text>
+
+            <!-- Group 2: Uso para projetos de IA (SO 2026): Python 39.0% (246), Java 14.6% (92) -->
+            <text x="198" y="142" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="14" fill="#0F172A" font-weight="600">Uso em projetos com IA</text>
+            <rect x="210" y="118" width="246" height="18" fill="#059669"/>
+            <text x="465" y="132" font-family="JetBrains Mono, monospace" font-size="13" fill="#065F46" font-weight="500">39,0%</text>
+            <rect x="210" y="140" width="92" height="18" fill="#EA580C"/>
+            <text x="311" y="154" font-family="JetBrains Mono, monospace" font-size="13" fill="#9A3412" font-weight="500">14,6%</text>
+
+            <!-- Group 3: Frameworks Web/API (SO 2026): FastAPI 18.5% (117), Django 11.3% (71), Spring Boot 12.8% (81) -->
+            <text x="198" y="224" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="14" fill="#0F172A" font-weight="600">Frameworks Web / API</text>
+            <rect x="210" y="194" width="117" height="16" fill="#059669"/>
+            <text x="336" y="207" font-family="JetBrains Mono, monospace" font-size="12.5" fill="#065F46">FastAPI 18,5%</text>
+            <rect x="210" y="214" width="71" height="16" fill="#059669"/>
+            <text x="290" y="227" font-family="JetBrains Mono, monospace" font-size="12.5" fill="#065F46">Django 11,3%</text>
+            <rect x="210" y="234" width="81" height="16" fill="#EA580C"/>
+            <text x="300" y="247" font-family="JetBrains Mono, monospace" font-size="12.5" fill="#9A3412">Spring Boot 12,8%</text>
+
+            <!-- X-axis ticks -->
+            <text x="210" y="296" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#475569">0%</text>
+            <text x="336" y="296" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#475569">20%</text>
+            <text x="462" y="296" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#475569">40%</text>
+            <text x="588" y="296" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#475569">60%</text>
+            <text x="410" y="316" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" fill="#475569">Percentual de respondentes na Stack Overflow Developer Survey 2026</text>
+          </svg>
+          <figcaption>Fontes: <a href="https://survey.stackoverflow.co/2026/technology/data/languages" target="_blank" rel="noopener noreferrer">Stack Overflow 2026 — Languages</a>, <a href="https://survey.stackoverflow.co/2026" target="_blank" rel="noopener noreferrer">AI Usage 2026</a> e <a href="https://survey.stackoverflow.co/2026/technology/data/web-framework" target="_blank" rel="noopener noreferrer">Web Frameworks 2026</a>.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: DECISION MATRIX + CLOSING VERDICT -->
+  <div class="page" style="padding-top: 40px;">
+    <section class="sec" style="margin-top: 0;">
+      <h2>Quando escolher FastAPI, Django ou Spring Boot na prática</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 24%;">Cenário de projeto ou carreira</th>
+              <th style="width: 18%;">Melhor escolha</th>
+              <th style="width: 58%;">Por quê</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>APIs para produtos com IA, RAG, agentes e pipelines de dados</td>
+              <td><span class="t-py">FastAPI</span></td>
+              <td>Elimina barreira entre engenharia de API e ecossistema Python de IA/ML; validação Pydantic e OpenAPI prontos de fábrica.</td>
+            </tr>
+            <tr>
+              <td>SaaS B2B, marketplaces, edtechs e sistemas com backoffice denso</td>
+              <td><span class="t-py">Django (+ DRF/Ninja)</span></td>
+              <td>Entrega ORM, migrações, autenticação, permissões e Admin embutidos — acelera entregas com times enxutos e escala bem com PostgreSQL.</td>
+            </tr>
+            <tr>
+              <td>Bancos, seguradoras, meios de pagamento e ERPs críticos</td>
+              <td><span class="t-jv">Spring Boot</span></td>
+              <td>Tipagem estática rigorosa, Spring Security/Actuator maduros, Virtual Threads para alta concorrência e ampla oferta de vagas CLT no Brasil.</td>
+            </tr>
+            <tr>
+              <td>Carreira remota em dólar (startups EUA / Europa)</td>
+              <td><span class="t-py">Python (ambos)</span> ou <span class="t-jv">Spring Boot</span></td>
+              <td>Startups SaaS e de IA nos EUA contratam muito FastAPI e Django; grandes corporações e fintechs globais seguem demandando Spring Boot sênior.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <figcaption>Critérios alinhados às recomendações de <a href="https://rockstardeveloperuniversity.com/best-backend-frameworks/" target="_blank" rel="noopener noreferrer">Rockstar Developer University (2026)</a> e <a href="https://www.geekhunter.com/pt/blog/salario-programador-2026-guia-por-nivel-e-linguagem/" target="_blank" rel="noopener noreferrer">GeekHunter (2026)</a>.</figcaption>
+
+      <div class="pull-quote">
+        <blockquote>
+          FastAPI e Django juntos cobrem quase todo o espectro do Spring Boot com maior velocidade de prototipação e acesso direto à IA — mas Spring Boot continua imbatível quando o requisito central é governança corporativa de longa duração na JVM.
+        </blockquote>
+        <p>
+          Na prática, quem já domina o ecossistema Python não precisa migrar para Java para construir APIs sérias e bem pagas no Brasil ou em dólar: combinar <strong>Django</strong> (para sistemas completos) e <strong>FastAPI</strong> (para microsserviços e IA) com tipagem estrita, PostgreSQL e cloud coloca o desenvolvedor em uma das fatias mais disputadas do mercado global.
+        </p>
+      </div>
+    </section>
+
+    <section class="sec rule-top">
+      <h2>Fontes</h2>
+      <ol class="sources">
+        <li>Stack Overflow. <a href="https://survey.stackoverflow.co/2026/technology/data/web-framework" target="_blank" rel="noopener noreferrer">Stack Overflow Developer Survey 2026 — Web frameworks</a>, <a href="https://survey.stackoverflow.co/2026/technology/data/languages" target="_blank" rel="noopener noreferrer">Languages</a> e <a href="https://survey.stackoverflow.co/2026" target="_blank" rel="noopener noreferrer">Overview / AI usage</a>.</li>
+        <li>JetBrains &amp; Django Software Foundation. <a href="https://blog.jetbrains.com/pycharm/2026/08/the-state-of-django-2026-boring-is-so-back/" target="_blank" rel="noopener noreferrer">The State of Django 2026: Boring is so back</a> (agosto de 2026).</li>
+        <li>Encore.dev. <a href="https://encore.dev/articles/fastapi-vs-django" target="_blank" rel="noopener noreferrer">FastAPI vs Django — Which Python Framework to Use</a> (novembro de 2026).</li>
+        <li>HyperLogics InfoTech. <a href="https://hyperlogics.web.app/techstack/backend-systems-development" target="_blank" rel="noopener noreferrer">Backend Engineering &amp; Systems Architecture (Django, FastAPI, Spring Boot)</a> (2026).</li>
+        <li>Rockstar Developer University. <a href="https://rockstardeveloperuniversity.com/best-backend-frameworks/" target="_blank" rel="noopener noreferrer">10 Best Backend Frameworks for Developers (2026)</a> (abril de 2026).</li>
+        <li>GeekHunter (com dados da Pesquisa Salarial Código Fonte TV 2026). <a href="https://www.geekhunter.com/pt/blog/salario-programador-2026-guia-por-nivel-e-linguagem/" target="_blank" rel="noopener noreferrer">Salário Programador 2026: Guia por Nível e Linguagem</a> (setembro de 2026).</li>
+        <li>Stack Overflow (Discussão técnica). <a href="https://stackoverflow.com/questions/73026698/javas-spring-boot-vs-pythons-fastapi-threads" target="_blank" rel="noopener noreferrer">Java's Spring Boot vs Python's FastAPI: Threads &amp; Project Loom (JDK 21+)</a>.</li>
+      </ol>
+    </section>
+  </div>
+</main>
+
+</body>
+</html>
